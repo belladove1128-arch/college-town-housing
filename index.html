@@ -1,17 +1,120 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Campus Market · College-town home sales</title><link rel=stylesheet href="style.css">
-<body><header><b>Campus Market</b><a href="#explore">Explore</a><a href="#q1">Analysis</a><a href="#q7">Scenarios</a><a href="#insights">Insights</a><button id=mode>Dark mode</button></header>
-<main><div id=hero><small>Housing report &nbsp; / &nbsp; March 2026</small><h1>What does a home near campus cost?</h1><p id=status>Loading sales records…</p></div>
-<section id=explore><h2>Explore the market</h2><div id=filters></div><button id=reset>Reset filters</button> <button id=copy>Copy link</button><div id=kpi></div><div id=map></div><div id=results></div></section>
-<section><h2>Compare cities</h2>All years and bedrooms within the price scope. Independent of Explore.<div id=compare></div></section>
-<h2>Market findings</h2><p>Q1–Q6 use the full study. Each later question has independent controls.</p><div id=report></div>
-<section id=insights><h2>Insights</h2><h3>P1 · How one sale shifts a city’s average</h3><div id=effect></div>
-<p>In Athens, GA, the most expensive recorded sale was $81,510,000. If I were shopping for a typical home, I would want to know how much that one record changes the number I see. The average gives every dollar equal weight. The median depends on where the middle sales fall when prices are sorted. Even a single sale can pull the average up substantially while leaving the middle almost unchanged.</p>
-<p>I kept the original records for the comparison in Q2 and the first ranking in Q3. For the second ranking, I included prices from $10,000 through $5,000,000. Across the study, that leaves out 40 sales below the floor and 31 above the ceiling. Some expensive homes could be real luxury purchases, so I would avoid calling every excluded sale a mistake.</p>
-<p>The table separates the effect of removing just the highest sale from the effect of applying both limits. The distinction matters for a buyer comparing Athens with other markets. A city can move down the rankings without a single homeowner changing their asking price.</p>
-<h3>P2 · Checking the agent’s work</h3>
-<p>The easiest way for me to understand the project was to think about a student looking for a three-bedroom home near Illinois. In a notebook, I could filter the rows in pandas and calculate a median in a few lines. If a friend asked about a different budget, I would have to edit the filter and run the cell again. With the website, my friend can change the budget and see the distance and number of matches together.</p>
-<p>One detail I would still check in SQL is the price limit. The first website showed a $10,000 minimum. The final assignment also has a $5 million ceiling. Checking the count against the original database gave me a concrete target of 35,371 sales. I also wanted the monthly chart to keep sales outside those limits because it measures activity.</p>
-<p>For this project I prefer the coding agent for building the site. It made it practical to connect the same filters to a map, a table and a shareable link. I still like a notebook for checking one calculation at a time, especially when two questions use different groups of sales.</p></section>
-<section id=methods><h2>Data and methods</h2><p>Each listing ID counts once, including repeat addresses. Cities include state. Campus areas use university. Prices include both $10,000 and $5,000,000. Q2, the initial Q3 ranking and dated Q9 counts use unrestricted prices. Year and month use closing date. Only date-based measures omit rows missing their required dates. Market time runs from listing to contract in calendar days, including zero. Missing basement values remain unknown. Distance is straight-line miles. Map markers use median sale coordinates by university.</p><p>Tax burden divides total annual tax by total sale price for the same sales with tax strictly between zero and 10% of price. Rankings use unrounded means. A dash means no qualifying observations. Partial years reflect recorded activity only.</p>
-<p><a href="https://github.com/belladove1128-arch/college-town-housing/blob/main/docs/data_description_sheet.md">College-town home sales dataset, version 1.0 (2026)</a>. University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Collected March 2026 from public listings.</p></section></main>
-<script src="sales.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Campus Market · College-town home sales</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <b>Campus Market</b><a href="#explore">Explore</a
+      ><a href="#q1">Analysis</a><a href="#q7">Scenarios</a
+      ><a href="#insights">Insights</a><button id="mode">Dark mode</button>
+    </header>
+    <main>
+      <div id="hero">
+        <small>Housing report &nbsp; / &nbsp; March 2026</small>
+        <h1>What does a home near campus cost?</h1>
+        <p id="status">Loading sales records…</p>
+      </div>
+      <section id="explore">
+        <h2>Explore the market</h2>
+        <div id="filters"></div>
+        <button id="reset">Reset filters</button>
+        <button id="copy">Copy link</button>
+        <div id="kpi"></div>
+        <div id="map"></div>
+        <div id="results"></div>
+      </section>
+      <section>
+        <h2>Compare cities</h2>
+        All years and bedrooms within the price scope. Independent of Explore.
+        <div id="compare"></div>
+      </section>
+      <h2>Market findings</h2>
+      <p>
+        Q1–Q6 use the full study. Each later question has independent controls.
+      </p>
+      <div id="report"></div>
+      <section id="insights">
+        <h2>Insights</h2>
+        <h3>P1 · How one sale shifts a city’s average</h3>
+        <div id="effect"></div>
+        <p>
+          In Athens, GA, the most expensive recorded sale was $81,510,000. If I
+          were shopping for a typical home, I would want to know how much that
+          one record changes the number I see. The average gives every dollar
+          equal weight. The median depends on where the middle sales fall when
+          prices are sorted. Even a single sale can pull the average up
+          substantially while leaving the middle almost unchanged.
+        </p>
+        <p>
+          I kept the original records for the comparison in Q2 and the first
+          ranking in Q3. For the second ranking, I included prices from $10,000
+          through $5,000,000. Across the study, that leaves out 40 sales below
+          the floor and 31 above the ceiling. Some expensive homes could be real
+          luxury purchases, so I would avoid calling every excluded sale a
+          mistake.
+        </p>
+        <p>
+          The table separates the effect of removing just the highest sale from
+          the effect of applying both limits. The distinction matters for a
+          buyer comparing Athens with other markets. A city can move down the
+          rankings without a single homeowner changing their asking price.
+        </p>
+        <h3>P2 · Checking the agent’s work</h3>
+        <p>
+          The easiest way for me to understand the project was to think about a
+          student looking for a three-bedroom home near Illinois. In a notebook,
+          I could filter the rows in pandas and calculate a median in a few
+          lines. If a friend asked about a different budget, I would have to
+          edit the filter and run the cell again. With the website, my friend
+          can change the budget and see the distance and number of matches
+          together.
+        </p>
+        <p>
+          One detail I would still check in SQL is the price limit. The first
+          website showed a $10,000 minimum. The final assignment also has a $5
+          million ceiling. Checking the count against the original database gave
+          me a concrete target of 35,371 sales. I also wanted the monthly chart
+          to keep sales outside those limits because it measures activity.
+        </p>
+        <p>
+          For this project I prefer the coding agent for building the site. It
+          made it practical to connect the same filters to a map, a table and a
+          shareable link. I still like a notebook for checking one calculation
+          at a time, especially when two questions use different groups of
+          sales.
+        </p>
+      </section>
+      <section id="methods">
+        <h2>Data and methods</h2>
+        <p>
+          Each listing ID counts once, including repeat addresses. Cities
+          include state. Campus areas use university. Prices include both
+          $10,000 and $5,000,000. Q2, the initial Q3 ranking and dated Q9 counts
+          use unrestricted prices. Year and month use closing date. Only
+          date-based measures omit rows missing their required dates. Market
+          time runs from listing to contract in calendar days, including zero.
+          Missing basement values remain unknown. Distance is straight-line
+          miles. Map markers use median sale coordinates by university.
+        </p>
+        <p>
+          Tax burden divides total annual tax by total sale price for the same
+          sales with tax strictly between zero and 10% of price. Rankings use
+          unrounded means. A dash means no qualifying observations. Partial
+          years reflect recorded activity only.
+        </p>
+        <p>
+          <a
+            href="https://github.com/belladove1128-arch/college-town-housing/blob/main/docs/data_description_sheet.md"
+            >College-town home sales dataset, version 1.0 (2026)</a
+          >. University of Illinois-Deloitte Foundation Center for Business
+          Emerging Technologies. Collected March 2026 from public listings.
+        </p>
+      </section>
+    </main>
+    <script src="sales.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
