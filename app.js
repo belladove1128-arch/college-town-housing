@@ -22,7 +22,20 @@ const params=new URLSearchParams(location.search),inputs=[...document.querySelec
 for(let e of inputs)if(params.has(e.id)){let d=e.value;e.value=params.get(e.id);if(!e.value)e.value=d}
 function chart(n,answer,axis,a,f,extra=()=>'',hit=r=>r[1]===a[0][1]){
 let max=Math.max(1,...a.map(r=>Math.abs(r[1])))
-put('r'+n,`<p class=answer>${answer}</p><h3>${axis}</h3>`+a.map(r=>`<div class="row ${hit(r)&&r[1]!=null?'hit':''}"><span>${r[0]}</span><div class=track><i style="width:${100*Math.abs(r[1])/max}%"></i></div><b>${f(r[1])}${extra(r)}</b></div>`).join(''))
+if(n===9){
+put('r9',`<p class=answer>${answer}</p><h3>${axis}</h3><div class=months>${a.map(r=>`<div class="${hit(r)?'hit':''}">${r[1]}<i style="height:${160*r[1]/max}px"></i>${r[0]}</div>`).join('')}</div>`)
+return
+}
+let scale=Math.max(...a.flatMap(r=>[r[2],r[3]]).filter(Number.isFinite),1)
+function mark(r){
+if(n===2)return `<div class=pair><i style="width:${100*r[2]/scale}%"></i><i style="width:${100*r[3]/scale}%"></i></div>`
+if(n===3)return `<svg viewBox="0 0 100 24" preserveAspectRatio="none"><path stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 ${12+r[1]*5} L100 ${12-r[1]*5}"/></svg>`
+if(n===4)return `<div class=diverge><i style="margin-left:${50+Math.min(0,r[1])*50/max}%;width:${50*Math.abs(r[1])/max}%"></i></div>`
+return `<div class=track><i style="width:${100*Math.abs(r[1])/max}%"></i></div>`
+}
+put('r'+n,`<p class=answer>${answer}</p><h3>${axis}</h3>`+a.map(r=>`<div class="row ${hit(r)&&r[1]!=null?'hit':''}"><span>${r[0]}</span>${mark(r)}<b>${f(r[1])}${extra(r)}</b></div>`).join(''))
+
+
 }
 let prices=rows(valid,0,a=>[price(a)]).sort(desc)
 chart(1,'Highest median · '+lead(prices,usd),'City / median sale price ($)',prices,usd)
@@ -55,7 +68,14 @@ let a=valid.filter(r=>(v('campus')==='Any'||r[1]===v('campus'))&&(v('yr')==='Any
 put('kpi',a.length?stats(a)+' · '+fmt(days(a))+' median days':'No sales match. Widen your range or reset the filters.')
 let data=rows(a,0,g=>[g.length,price(g)]).filter(r=>r[1]).sort((a,b)=>dir*(key?a[key]-b[key]:a[0].localeCompare(b[0])))
 put('results','<table><thead><tr>'+['City','Sales','Median price'].map((k,i)=>`<th aria-sort="${i!==key?'none':dir>0?'ascending':'descending'}"><button onclick="sortBy(${i})">${k}<svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor"><path opacity="${i===key&&dir>0?1:.3}" d="M1 6L6 1L11 6Z"/><path opacity="${i===key&&dir<0?1:.3}" d="M1 8L6 13L11 8Z"/></svg></button></th>`).join('')+'</tr></thead><tbody>'+data.map(([k,n,p])=>`<tr><td>${k}</td><td>${fmt(n)}</td><td>${usd(p)}</td></tr>`).join('')+'</tbody></table>')
-put('map',unis.map(k=>`<button aria-pressed="${k===v('campus')}" onclick="pick('${k}')">${k}</button>`).join(''))
+let active=v('campus')
+put('map',`<h3>Campus map</h3><p>Select a marker or university to filter the city results. Select again to clear.</p><div class=geo>${unis.map((k,i)=>{
+let [x,y]=centers[k],X=(x+126)*1000/610,Y=(51-y)*1300/355
+return `<button class=pin style="left:${X}%;top:${Y}%" aria-pressed="${active===k}" aria-label="${k}" title="${k}" onclick="pick('${k}')">${i+1}</button>`}).join('')}</div><div class=legend>${unis.map((k,i)=>`<button aria-pressed="${active===k}" onclick="pick('${k}')">${i+1} · ${k}</button>`).join('')}</div>`)
+let counts=year=>a.filter(r=>r[5].startsWith(year)).length
+let dates=years.map(k=>[k,counts(k)])
+el('map').insertAdjacentHTML('beforeend','<h3>Filtered sales by closing year</h3>'+dates.map(([k,n])=>`<div class=row><span>${k}</span><div class=track><i style="width:${100*n/Math.max(1,...col(dates,1))}%"></i></div><b>${fmt(n)}</b></div>`).join('')+'<h3>City results</h3>')
+
 }
 function pick(k){el('campus').value=k===v('campus')?'Any':k;update()}
 function sortBy(i){dir=key===i?-dir:i? -1:1;key=i;explore()}
